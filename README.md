@@ -115,8 +115,8 @@ your use.
   from a fixed list of HTTPS hosts, with size limits.
 * No node takes a web address or a folder.
 * The nodes start only ffmpeg and copies of ComfyUI's own Python that draw pictures.
-* `get_models.py` fetches pinned files from public Hugging Face repositories and checks each one
-  against its SHA-256.
+* `get_models.py` fetches pinned files from public Hugging Face repositories, with Hugging Face's
+  own library, and checks each one against its SHA-256.
 
 ## What has been tested
 

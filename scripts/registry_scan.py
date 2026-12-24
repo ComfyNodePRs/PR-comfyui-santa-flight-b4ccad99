@@ -306,6 +306,8 @@ def _shipped_files(all_tracked: bool, repo: Path = REPO):
         ["git", "ls-files", "-z"], cwd=repo, capture_output=True, text=True, encoding="utf-8", check=True
     ).stdout.split("\0")
     tracked = [p for p in tracked if p]
+    if not tracked:
+        raise SystemExit("git tracks no files here, so there is nothing to scan; add the files first")
     if all_tracked:
         return tracked
     try:

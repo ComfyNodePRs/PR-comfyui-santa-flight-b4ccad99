@@ -8,8 +8,8 @@ Run it with ComfyUI's Python, in this folder (ComfyUI/custom_nodes/comfyui-santa
 
 This is the only part of Santa Flight that downloads models. The nodes never do; they look
 on disk and, if something is missing, tell you to run this. Every file is pinned: a fixed
-revision, an exact size and a SHA-256 digest. Downloads go to ``<name>.part``, are checked,
-and are renamed into place only when size and digest match. An interrupted file resumes.
+revision, an exact size and a SHA-256 digest. Hugging Face's own library fetches it; the file
+is moved into place only when size and digest match. An interrupted download goes on.
 All sources are open Hugging Face repositories, so no account and no token is needed.
 
 A model you already have is found wherever ComfyUI itself would find it: ``models/`` and
@@ -22,16 +22,13 @@ import argparse
 import hashlib
 import importlib.util
 import os
+import shutil
 import sys
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from importlib import import_module
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HF = "https://huggingface.co"
 CHUNK = 4 * 2**20
 CARDS = ("16gb", "24gb", "8gb_lite")
 
@@ -77,10 +74,6 @@ def locate(entry, comfy_root: Path, folders=None) -> Path:
     return comfy_root / "models" / entry.subfolder / entry.name
 
 
-def resolve_url(repo: str, revision: str, path: str) -> str:
-    return "%s/%s/resolve/%s/%s" % (HF, repo, revision, urllib.parse.quote(path))
-
-
 def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -101,43 +94,33 @@ def verify(path: Path, size: int, sha: str) -> str:
     return ""
 
 
-def download(url: str, dest: Path, size: int, sha: str, attempts: int = 4) -> None:
+def download(entry, dest: Path, attempts: int = 4) -> None:
+    """Fetch one pinned file with Hugging Face's own library. It lands in a folder next to
+    ``dest`` and is moved into place only when size and digest are right."""
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError:
+        raise SystemExit("This Python has no huggingface_hub, which fetches the files. Is it the Python that ComfyUI uses?\n"
+                         "If it is, install the package huggingface-hub there and try again.") from None
     dest.parent.mkdir(parents=True, exist_ok=True)
-    part = dest.with_name(dest.name + ".part")
+    waiting = dest.parent / ".santa_flight_download"
     for attempt in range(1, attempts + 1):
-        have = part.stat().st_size if part.is_file() else 0
-        if have > size:
-            part.unlink()
-            have = 0
-        headers = {"User-Agent": "santa-flight-models"}
-        if have:
-            headers["Range"] = "bytes=%d-" % have
         try:
-            if have < size:
-                req = urllib.request.Request(url, headers=headers)  # noqa: S310 - fixed https host
-                with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 - fixed https host
-                    if have and resp.status != 206:
-                        have = 0  # server ignored the range: start over
-                    done, last = have, 0.0
-                    with open(part, "ab" if have else "wb") as fh:
-                        while block := resp.read(CHUNK):
-                            fh.write(block)
-                            done += len(block)
-                            if time.time() - last > 2:
-                                last = time.time()
-                                print("\r    %5.1f%% of %.2f GB" % (100.0 * done / size, size / 1e9), end="", flush=True)
-                print("\r    100.0%% of %.2f GB" % (size / 1e9))
-        except (urllib.error.URLError, OSError) as exc:
-            print("\n    attempt %d failed: %s" % (attempt, exc))
-            time.sleep(min(30, 2 ** attempt))
+            got = Path(hf_hub_download(entry.repo, entry.repo_path, revision=entry.revision, local_dir=str(waiting), token=False))
+        except KeyboardInterrupt:
+            raise SystemExit("\nstopped; run this again to go on where it was") from None
+        except Exception as exc:  # the library raises many kinds: network, server, disk
+            print("    attempt %d failed: %s" % (attempt, exc))
+            if attempt < attempts:
+                time.sleep(min(30, 2 ** attempt))
             continue
-        problem = verify(part, size, sha)
+        problem = verify(got, entry.size, entry.sha256)
         if not problem:
-            os.replace(part, dest)
+            os.replace(got, dest)
+            shutil.rmtree(waiting, ignore_errors=True)
             return
-        print("    the file is not complete yet (%s); trying again" % problem)
-        if part.stat().st_size >= size:
-            part.unlink()
+        print("    the file is not right (%s); fetching it again" % problem)
+        shutil.rmtree(waiting, ignore_errors=True)
     raise SystemExit("could not fetch %s after %d attempts" % (dest.name, attempts))
 
 
@@ -176,7 +159,7 @@ def main(argv=None) -> int:
             lacking.append(entry.size)
         else:
             print("  fetch    %s (%.2f GB) to models/%s" % (entry.name, entry.size / 1e9, entry.subfolder))
-            download(resolve_url(entry.repo, entry.revision, entry.repo_path), dest, entry.size, entry.sha256)
+            download(entry, dest)
     if lacking:
         print("%d file(s) missing or wrong, %.2f GB to fetch" % (len(lacking), sum(lacking) / 1e9))
         return 1

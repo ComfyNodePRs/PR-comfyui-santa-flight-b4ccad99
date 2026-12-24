@@ -1,11 +1,13 @@
 """The shipped workflows match the nodes, the whole graph runs, and the model files are pinned."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import shutil
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -96,19 +98,44 @@ def test_a_dry_run_lists_the_files_and_fetches_nothing(getter, tmp_path, monkeyp
     assert "8 files" in said and "qwen3.5_4b_bf16.safetensors" in said and "8 file(s) missing" in said
 
 
+class _Hub:
+    """Stands in for huggingface_hub: hands out ``answers`` one after the other."""
+
+    def __init__(self, *answers):
+        self.answers, self.asked = list(answers), []
+
+    def hf_hub_download(self, repo, path, revision, local_dir, token):
+        self.asked.append((repo, path, revision, token))
+        answer = self.answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        got = Path(local_dir) / path
+        got.parent.mkdir(parents=True, exist_ok=True)
+        got.write_bytes(answer)
+        return str(got)
+
+
+def _one_file(body: bytes):
+    return SimpleNamespace(repo="someone/models", repo_path="split_files/x.safetensors", revision="a" * 40,
+                           size=len(body), sha256=hashlib.sha256(body).hexdigest())
+
+
 def test_a_wrong_download_is_never_put_in_place(getter, tmp_path, monkeypatch):
-    import io
+    monkeypatch.setitem(sys.modules, "huggingface_hub", _Hub(b"wrong bytes", b"right_bytes!"))
+    dest = tmp_path / "vae" / "x.safetensors"
+    with pytest.raises(SystemExit, match="could not fetch x.safetensors"):
+        getter.download(_one_file(b"right bytes"), dest, attempts=2)
+    assert list(dest.parent.iterdir()) == []
 
-    class _Answer(io.BytesIO):
-        status = 200
 
-        def __exit__(self, *_a):
-            return None
-
-    monkeypatch.setattr(getter.urllib.request, "urlopen", lambda *_a, **_k: _Answer(b"wrong bytes"))
-    with pytest.raises(SystemExit):
-        getter.download("https://example.invalid/x", tmp_path / "x.safetensors", 11, "0" * 64, attempts=2)
-    assert not (tmp_path / "x.safetensors").exists()
+def test_a_download_survives_a_failed_try_and_leaves_nothing_behind(getter, tmp_path, monkeypatch):
+    hub = _Hub(OSError("the line dropped"), b"right bytes")
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
+    monkeypatch.setattr(getter.time, "sleep", lambda _s: None)
+    dest = tmp_path / "vae" / "x.safetensors"
+    getter.download(_one_file(b"right bytes"), dest)
+    assert dest.read_bytes() == b"right bytes" and list(dest.parent.iterdir()) == [dest]
+    assert hub.asked == [("someone/models", "split_files/x.safetensors", "a" * 40, False)] * 2
 
 
 def test_stage_log_records_each_stage(state_dir):
