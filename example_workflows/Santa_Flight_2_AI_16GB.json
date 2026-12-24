@@ -1,0 +1,859 @@
+{
+ "last_node_id": 17,
+ "last_link_id": 18,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SantaFlight_Plan",
+   "pos": [
+    620,
+    0
+   ],
+   "size": [
+    380,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "summary",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Plan"
+   },
+   "widgets_values": [
+    "Puno, PE",
+    false,
+    1,
+    "randomize",
+    3,
+    60,
+    "today",
+    true,
+    true,
+    true
+   ],
+   "color": "#9a7a1c",
+   "bgcolor": "#5f4b12",
+   "title": "Santa Flight: Pick a Place"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    180,
+    460
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "gemma4_12b_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/gemma-4/resolve/63d0f7c476756b88910170c1df75e2384ea1af31/text_encoders/gemma4_12b_int8_convrot.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "gemma4_12b_int8_convrot.safetensors",
+    "stable_diffusion",
+    "default"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "Language model: Gemma or Qwen"
+  },
+  {
+   "id": 3,
+   "type": "SantaFlight_Director",
+   "pos": [
+    620,
+    460
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 1
+    },
+    {
+     "name": "language_model",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "links": [
+      3,
+      16
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "music_prompt",
+     "type": "STRING",
+     "links": [
+      5
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "music_seconds",
+     "type": "FLOAT",
+     "links": [
+      9
+     ],
+     "slot_index": 2
+    },
+    {
+     "name": "notes",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 3
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Director"
+   },
+   "widgets_values": [
+    1,
+    "randomize"
+   ],
+   "color": "#9b2230",
+   "bgcolor": "#5f141d",
+   "title": "Santa Flight: Director (local LLM)"
+  },
+  {
+   "id": 4,
+   "type": "SantaFlight_Clips",
+   "pos": [
+    1060,
+    460
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "clips",
+     "type": "SANTA_FLIGHT_CLIPS",
+     "links": [
+      17
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Clips"
+   },
+   "widgets_values": [
+    "16gb",
+    1,
+    "randomize"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "Santa Flight: Make the Clips"
+  },
+  {
+   "id": 10,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    -260,
+    920
+   ],
+   "size": [
+    320,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      15
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple",
+    "models": [
+     {
+      "name": "stable_audio_3_small_music_base.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/75aad8836271cb5a5123fb58304fae5d3bb4b0f9/checkpoints/stable_audio_3_small_music_base.safetensors",
+      "directory": "checkpoints"
+     }
+    ]
+   },
+   "widgets_values": [
+    "stable_audio_3_small_music_base.safetensors"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "Music model"
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    -260,
+    1080
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "t5gemma_b_b_ul2.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/75aad8836271cb5a5123fb58304fae5d3bb4b0f9/text_encoders/t5gemma_b_b_ul2.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "t5gemma_b_b_ul2.safetensors",
+    "stable_audio",
+    "default"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "Words for the music model"
+  },
+  {
+   "id": 12,
+   "type": "CLIPTextEncode",
+   "pos": [
+    100,
+    920
+   ],
+   "size": [
+    320,
+    160
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 5,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "color": "#9b2230",
+   "bgcolor": "#5f141d"
+  },
+  {
+   "id": 13,
+   "type": "CLIPTextEncode",
+   "pos": [
+    100,
+    1130
+   ],
+   "size": [
+    320,
+    180
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "speech, spoken word, narration, vocals, singing, lyrics, rap, noise, static, hiss, crackle, distortion, clipping, low quality, muffled, harsh, aggressive, metronome, click track"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "What the music must not have"
+  },
+  {
+   "id": 14,
+   "type": "ConditioningStableAudio",
+   "pos": [
+    460,
+    920
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningStableAudio"
+   },
+   "widgets_values": [
+    0.0,
+    120.0
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a"
+  },
+  {
+   "id": 15,
+   "type": "EmptyLatentAudio",
+   "pos": [
+    460,
+    1100
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "link": 9,
+     "widget": {
+      "name": "seconds"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentAudio"
+   },
+   "widgets_values": [
+    0.0,
+    1
+   ],
+   "color": "#9b2230",
+   "bgcolor": "#5f141d"
+  },
+  {
+   "id": 16,
+   "type": "KSampler",
+   "pos": [
+    800,
+    920
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    1,
+    "randomize",
+    100,
+    4.0,
+    "dpmpp_3m_sde_gpu",
+    "exponential",
+    1.0
+   ],
+   "color": "#9b2230",
+   "bgcolor": "#5f141d"
+  },
+  {
+   "id": 17,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    1160,
+    920
+   ],
+   "size": [
+    260,
+    80
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio"
+   },
+   "widgets_values": [],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a"
+  },
+  {
+   "id": 5,
+   "type": "SantaFlight_Film",
+   "pos": [
+    620,
+    1420
+   ],
+   "size": [
+    380,
+    420
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 16
+    },
+    {
+     "name": "clips",
+     "type": "SANTA_FLIGHT_CLIPS",
+     "link": 17
+    },
+    {
+     "name": "music",
+     "type": "AUDIO",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "film_path",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Film"
+   },
+   "widgets_values": [
+    "santa_flight",
+    true,
+    true
+   ],
+   "color": "#6b4a2e",
+   "bgcolor": "#40291a",
+   "title": "Santa Flight: Finish the Film"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   4,
+   11,
+   0,
+   12,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   3,
+   1,
+   12,
+   1,
+   "STRING"
+  ],
+  [
+   6,
+   11,
+   0,
+   13,
+   0,
+   "CLIP"
+  ],
+  [
+   7,
+   12,
+   0,
+   14,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   13,
+   0,
+   14,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   3,
+   2,
+   15,
+   0,
+   "FLOAT"
+  ],
+  [
+   10,
+   10,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   14,
+   0,
+   16,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   14,
+   1,
+   16,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   15,
+   0,
+   16,
+   3,
+   "LATENT"
+  ],
+  [
+   14,
+   16,
+   0,
+   17,
+   0,
+   "LATENT"
+  ],
+  [
+   15,
+   10,
+   2,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   3,
+   0,
+   5,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   17,
+   4,
+   0,
+   5,
+   1,
+   "SANTA_FLIGHT_CLIPS"
+  ],
+  [
+   18,
+   17,
+   0,
+   5,
+   2,
+   "AUDIO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "★ Pick a place",
+   "bounding": [
+    580,
+    -90,
+    460,
+    440
+   ],
+   "color": "#b58b1b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "A local language model writes the prompts, local models make the clips",
+   "bounding": [
+    140,
+    370,
+    1340,
+    410
+   ],
+   "color": "#2f8f57",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Music of the area, new every time",
+   "bounding": [
+    -300,
+    830,
+    1760,
+    500
+   ],
+   "color": "#2f8f57",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "The film",
+   "bounding": [
+    580,
+    1330,
+    460,
+    530
+   ],
+   "color": "#6b4a2e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

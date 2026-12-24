@@ -1,0 +1,159 @@
+# area | what it is called | instruments from there | modern styles from there, each with its tempo
+WS AS TO TV NU TK WF PF CK PN | Polynesian island | ukulele, slit log drums, island slide guitar, conch shell, pahu drum, acoustic guitar | Pacific reggae 90, island pop 104, Tahitian electronic dance 116
+CL:EASTER | Rapa Nui Polynesian | ukulele, stone percussion, pahu drum, acoustic guitar | Pacific reggae 88, island pop 102
+US:HI | Hawaiian | slack-key guitar, ukulele, steel guitar, ipu gourd drum, pahu drum | Jawaiian island reggae 84, Hawaiian surf pop 104
+FJ VU SB NC NR KI MH FM MP GU PW | Pacific island | ukulele, bamboo band tubes, slit drums, acoustic guitar, panpipes | Pacific reggae 92, island dancehall pop 100, string band pop 112
+PG | Papua New Guinean | kundu drums, bamboo flutes, garamut slit drum, string band guitars, ukulele | island reggae 92, Pacific pop 106
+NZ | New Zealand | acoustic guitar, ukulele, koauau flute, wooden percussion, fiddle | Aotearoa dub reggae 86, indie pop 112
+AU NF | Australian bush band | fiddle, button accordion, harmonica, banjo, acoustic guitar, wooden sticks | Australian indie surf rock 116, folk pop 104
+AU:NORTH CX CC | tropical Australian and Torres Strait island | ukulele, acoustic guitar, island drums, seed pod shakers, harmonica | island reggae 90, tropical indie pop 108
+JP | Japanese | koto, shamisen, shakuhachi flute, taiko, shinobue flute | Japanese city pop 106, J-pop electronica 118, lo-fi hip hop 82
+JP:OKINAWA | Okinawan | sanshin, sanba castanets, eisa drums, bamboo flute | Okinawan island pop 104, reggae 90
+JP:NORTH | northern Japanese | Tsugaru shamisen, taiko, tonkori harp, shinobue flute | Japanese electronica 116, cinematic folk rock 104
+KR | Korean | gayageum, haegeum, daegeum flute, janggu drum, kkwaenggwari gong | K-pop 112, Korean lo-fi R&B 86
+TW | Taiwanese | erhu, bamboo flute, yueqin lute, pipa, island drums | Mandopop 100, city pop 106
+HK MO CN:SOUTH | Cantonese | gaohu fiddle, yangqin, pipa, dizi flute, woodblocks | Cantopop 100, neon synthwave 104
+CN | Chinese | guzheng, erhu, pipa, dizi flute, yangqin, dagu drum | Chinese electronic pop 108, trip hop 88
+CN:WEST | Uyghur Silk Road | dutar, rawap lute, dap frame drum, satar | Central Asian electronica 108, folk rock 112
+CN:TIBET BT | Himalayan | dranyen lute, bamboo flute, small bells, frame drum, yak bells | ambient electronica 80, Himalayan folk pop 96
+CN:YUNNAN | southwest Chinese | hulusi flute, lusheng pipes, moon lute, hand drums | tropical folktronica 100, world pop 104
+MN RU:STEPPE | Mongolian steppe | morin khuur fiddle, yatga zither, limbe flute, galloping frame drum | cinematic folk rock 118, steppe electronica 104
+VN | Vietnamese | dan bau monochord, dan tranh zither, bamboo flute, t'rung bamboo xylophone, small drums | V-pop 104, lo-fi hip hop 84
+KH LA | Khmer and Lao | roneat xylophone, khaen mouth organ, tro fiddle, sampho drum | psychedelic Cambodian surf rock 118, Southeast Asian pop 100
+TH | Thai | ranat xylophone, khim dulcimer, phin lute, khaen mouth organ, ching cymbals | molam funk 108, Thai city pop 100
+MM | Burmese | saung harp, pattala xylophone, tuned drum circle, bamboo flute | downtempo electronica 86, Asian pop 100
+MY SG BN | Malay | gambus lute, violin, accordion, rebana drums, bonang gongs | modern zapin pop 106, tropical house 110
+MY:BORNEO ID:BORNEO BN:X | Borneo Dayak | sape lute, small gongs, bamboo percussion, wooden drums | ambient folktronica 88, tropical pop 100
+ID ID:JAVA | Javanese gamelan | gamelan, suling flute, angklung, kendang drum, rebab | Indonesian city pop 104, dangdut pop 112
+ID:BALI | Balinese gamelan | gamelan gong kebyar, suling flute, rindik bamboo xylophone, kendang | tropical chill house 104, island downtempo 90
+ID:SUMATRA | Sumatran | talempong gongs, saluang flute, Batak hasapi lute, gondang drums, accordion | Indonesian pop 104, reggae 90
+ID:SULAWESI | Sulawesi | kolintang wooden xylophone, kecapi lute, suling flute, bamboo band | tropical pop 106, Indonesian funk 104
+ID:EAST TL | east Indonesian island | sasando harp, tifa drums, ukulele, bamboo flutes, gongs | island reggae 92, Pacific pop 104
+PH | Filipino | rondalla strings, bandurria, bamboo xylophone, kudyapi lute, bamboo lantern-season percussion | OPM pop 108, Manila sound disco funk 114
+PH:SOUTH | southern Philippine | kulintang gongs, agung gong, kudyapi lute, bamboo percussion | tropical electronica 104, OPM pop 106
+IN | north Indian | sitar, tabla, bansuri flute, sarangi, santoor, dholak | Bollywood pop 108, Asian Underground electronica 100
+IN:SOUTH | south Indian | veena, mridangam, carnatic violin, nadaswaram, ghatam | Tamil film pop 112, Carnatic fusion jazz 100
+IN:GOA | Goan | mandolin, violin, ghumot drum, acoustic guitar, brass | Goan mando pop 100, tropical chillout 96
+IN:WEST | Rajasthani and Gujarati | ravanhatta fiddle, algoza flutes, dholak, khartal clappers, morchang | desert electronica 104, garba dance pop 118
+IN:NORTH | Punjabi | tumbi, dhol, algoza flutes, santoor, bansuri flute | bhangra pop 102, folk fusion 96
+IN:EAST BD | Bengali | dotara, ektara, bansuri flute, khol drum, harmonium | Baul folk rock 104, Bengali indie pop 98
+LK MV | Sri Lankan and Maldivian | geta bera drums, bodu beru drums, violin, bamboo flute, acoustic guitar | baila dance pop 116, island chillout 96
+NP | Nepali | sarangi fiddle, madal drum, bansuri flute, tungna lute, small bells | Nepali folk rock 100, lo-fi hip hop 84
+PK | Pakistani | rubab, tabla, sitar, bansuri flute, dholak | Coke Studio style fusion rock 104, Pakistani pop 100
+AF TJ | Afghan and Pamir | rubab, dutar, frame drum, tabla, ghaychak | Silk Road electronica 100, folk fusion 104
+UZ TM KG KZ | Central Asian | dombra, komuz, dutar, doira frame drum, kobyz, ney flute | Q-pop 108, steppe electronica 112
+IR | Persian | santur, tar, setar, ney flute, daf frame drum, kamancheh | Persian pop 110, downtempo electronica 90
+IR:SOUTH | Persian Gulf | ney-anban bagpipes, dammam drums, tempo handclaps, oud | bandari dance pop 124, Gulf electronica 104
+IQ SY JO LB PS IL | Levantine | oud, qanun, ney flute, darbuka, buzuq, violin | Arabic pop 104, Levantine electro dabke 112
+KW QA BH AE SA | Gulf Arab | oud, qanun, violin, mirwas drums, handclaps | khaleeji pop 104, Arabic lounge 96
+OM YE | Omani and Yemeni | oud, qanbus lute, frame drums, mizmar, handclaps | khaleeji pop 102, Arabian Sea chillout 94
+TR | Anatolian | baglama saz, ney flute, darbuka, davul, clarinet | Anatolian psychedelic rock 112, Turkish pop 104
+TR:WEST | Aegean Turkish | baglama saz, clarinet, violin, darbuka, oud | Turkish pop 104, Aegean chill house 108
+TR:BLACKSEA | Black Sea Turkish | kemence fiddle, tulum bagpipe, davul, accordion | Black Sea folk rock 124, Turkish pop 108
+CY GR:ISLANDS | Greek island | bouzouki, laouto, island violin, santouri, tambourine | Mediterranean house 112, Greek indie pop 106
+GR | Greek | bouzouki, baglamas, clarinet, accordion, toumbeleki | modern laiko pop 106, rebetiko electro swing 110
+GR:CRETE | Cretan | Cretan lyra, laouto, mandolin, askomandoura bagpipe, daouli drum | folk rock 116, Mediterranean electronica 108
+GE | Georgian | panduri lute, salamuri flute, doli drum, chonguri, garmon accordion | Georgian indie electronica 108, folk rock 112
+AM | Armenian | duduk, kanun, dhol drum, oud, zurna | jazz fusion 104, Armenian pop 106
+AZ | Azerbaijani | tar, kamancha, balaban, nagara drum, garmon | jazz mugham fusion 104, Azeri pop 108
+RU UA BY | Slavic | balalaika, domra, bayan accordion, gusli, wooden spoons, sleigh bells | Russian synthpop 114, folk electronica 108
+RU:CAUCASUS | North Caucasus | Caucasian accordion, doli drums, pandur lute, shichepshin fiddle | lezginka dance pop 128, folk rock 116
+RU:SIBERIA RU:EAST | Siberian | jaw harp khomus, balalaika, frame drum, gusli, bayan accordion, small bells | Siberian electronica 104, cinematic folk rock 108
+EE LV LT | Baltic | kannel zither, kokle, bagpipes, fiddle, accordion | Baltic folktronica 110, indie pop 114
+FI AX | Finnish | kantele, jouhikko, accordion, fiddle, birch flute | Nordic folk metal lite 118, Finnish synthpop 112
+FI:NORTH SE:NORTH NO:NORTH SJ | Arctic Nordic | kantele, birch flute, fiddle, frame drum, small ice bells | Arctic ambient electronica 92, Nordic pop 108
+SE | Swedish | nyckelharpa, fiddle, birch-bark flute, accordion, keyed zither | Swedish pop 116, Nordic folktronica 108
+NO | Norwegian | Hardanger fiddle, langeleik zither, willow flute, accordion | tropical house from Bergen 108, Nordic indie folk 100
+DK FO | Danish and Faroese | fiddle, accordion, recorder, acoustic guitar, stomping feet | Scandinavian electropop 112, indie folk 104
+IS GL | Icelandic and Greenlandic | langspil, fiddle, pump organ, frame drum, glockenspiel | Icelandic post-rock 96, Nordic electronica 104
+GB GG JE | English folk | concertina, fiddle, brass band, hammered dulcimer, tin whistle, tambourine | Britpop 116, UK garage pop 124, indie folk 108
+GB:SCOTLAND | Scottish | Highland bagpipes, fiddle, clarsach harp, bodhran, accordion | Celtic fusion rock 120, Celtic electronica 112
+GB:WALES | Welsh | Welsh triple harp, crwth, fiddle, brass band, tambourine | Welsh indie rock 116, folk pop 104
+GB:CORNWALL IM | Cornish and Manx Celtic | fiddle, accordion, tin whistle, Celtic harp, bodhran | sea shanty folk rock 118, surf pop 112
+IE GB:ULSTER | Irish | fiddle, tin whistle, uilleann pipes, bodhran, Celtic harp, bouzouki | Celtic rock 120, folktronica 114
+FR | French | musette accordion, violin, gypsy jazz guitar, clarinet, hurdy-gurdy | French touch house 118, electro swing 116, chanson pop 98
+FR:BRITTANY | Breton | bombard, biniou bagpipe, Celtic harp, fiddle, accordion | Breton rock 118, folktronica 112
+FR:SOUTH MC | Provencal | galoubet flute, tambourin drum, gypsy guitar, mandolin, accordion | gypsy rumba pop 112, Riviera nu-disco 114
+FR:CORSICA | Corsican | cetera cittern, guitar, violin, mandolin, castanets | Mediterranean folk pop 100, chill house 106
+BE NL LU | Low Countries | carillon bells, barrel organ, accordion, hurdy-gurdy, brass band | Dutch melodic house 118, Belgian electro pop 114
+DE | German | zither, Alpine horn, accordion, glockenspiel, brass band, hammered dulcimer | Berlin electro pop 118, krautrock 112
+AT CH LI SI | Alpine | zither, Styrian accordion, alphorn, hammered dulcimer, cowbells, brass | Alpine new wave folk pop 112, lounge electronica 100
+CZ SK PL | Central European | violin, cimbalom, clarinet, accordion, highland bagpipe, double bass | electro folk 116, indie pop 112
+HU RO MD | Hungarian and Romanian | cimbalom, violin, pan flute, taragot, accordion, double bass | Balkan electro swing 118, folk dance pop 124
+BG MK RS ME BA XK AL | Balkan | gaida bagpipe, kaval flute, tambura, tapan drum, brass band, accordion | Balkan brass beat 126, Balkan ethno pop 108
+HR | Dalmatian and Croatian | tamburica, mandolin, klapa-style guitars, accordion, sopila | Adriatic pop 108, Mediterranean house 114
+IT IT:NORTH | Italian | mandolin, accordion, violin, acoustic guitar, brass | Italo disco 116, Italian indie pop 108
+IT:SOUTH | southern Italian | tamburello, mandolin, accordion, zampogna bagpipe, chitarra battente | pizzica electro folk 124, Italo disco 114
+IT:SICILY MT | Sicilian and Maltese | marranzano jaw harp, friscalettu flute, mandolin, tamburello, zampogna | Mediterranean swing 112, Italo pop 108
+IT:SARDINIA | Sardinian | launeddas reed pipes, organetto accordion, Sardinian guitar, tamburinu | Mediterranean electronica 106, folk rock 112
+ES GI | Spanish | Spanish guitar, bandurria, castanets, tambourine, dulzaina | Spanish indie pop 112, Latin pop 100
+ES:SOUTH | Andalusian flamenco | flamenco guitar, cajon, palmas handclaps, castanets, violin | nuevo flamenco electronica 104, rumba pop 112
+ES:NORTH | Galician and Basque | gaita bagpipe, trikitixa accordion, txalaparta, fiddle, tambourine | Celtic folk rock 118, indie pop 112
+ES:EAST AD | Catalan and Balearic | sardana cobla shawms, guitar, mandolin, accordion, castanets | Balearic beat 108, Catalan rumba 112
+ES:CANARY | Canary Island | timple, guitar, bandurria, tambourine, chacaras castanets | Latin pop 102, tropical house 110
+PT | Portuguese fado | Portuguese guitar, classical guitar, accordion, adufe drum, cavaquinho | Lisbon electronica 104, modern fado pop 96
+PT:ISLANDS | Azorean and Madeiran | braguinha, viola da terra, rajao, accordion, brinquinho percussion | folk pop 108, Atlantic chillout 94
+CV ST GW | Cape Verdean and Lusophone African | cavaquinho, acoustic guitar, violin, accordion, ferrinho scraper | funana dance 124, zouk pop 96
+MA EH | Moroccan | gimbri, krakeb castanets, oud, bendir drum, rebab | Gnawa electronica 108, chaabi pop 112
+DZ TN LY | Maghreb | oud, mandole, darbuka, ney flute, bendir, violin | modern rai 104, Mediterranean electronica 106
+EG | Egyptian | oud, qanun, ney flute, tabla, riq tambourine, violins | mahraganat-light Egyptian pop 108, Arabic lounge 94
+EG:NUBIA SD | Nubian | tambour lyre, oud, frame drums, accordion, handclaps | Nubian jazz funk 104, desert blues 98
+ET ER DJ SO | Horn of Africa | krar lyre, masenqo fiddle, washint flute, kebero drum, oud | Ethio-jazz 104, Horn of Africa funk 108
+KE UG RW BI | East African | nyatiti lyre, thumb piano, inanga zither, ngoma drums, benga guitar | Afropop 108, benga funk 116
+TZ | Tanzanian | thumb piano ilimba, zeze fiddle, ngoma drums, marimba, guitar | bongo flava 98, singeli-light dance pop 124
+TZ:ZANZIBAR KM YT | Arabic Swahili taarab | oud, qanun, violins, accordion, darbuka | bongo flava 98, coastal Afro house 116
+MG | Malagasy | valiha bamboo zither, marovany, kabosy guitar, accordion, katsa shakers | salegy dance 124, Malagasy pop 104
+MU RE SC | Indian Ocean Creole | ravanne drum, maravanne shaker, triangle, accordion, kayamb, guitar | seggae 90, maloya electronica 104
+MZ MW ZM ZW | southern African | mbira, timbila xylophone, marimba, hosho shakers, guitar | marrabenta pop 112, Afro house 118
+ZA BW LS SZ NA | South African | maskandi guitar, concertina, pennywhistle, marimba, djembe | amapiano 112, township jive 118
+ZA:CAPE | Cape Town | ghoema drum, banjo, saxophone, brass, pennywhistle | Cape jazz 112, Afro house 118
+AO | Angolan | dikanza scraper, marimba, thumb piano, acoustic guitar, ngoma drums | kizomba 92, kuduro-light dance 126
+CD CG GA GQ CM CF TD | Central African | rumba guitars, balafon, ngombi harp, likembe thumb piano, conga drums | Congolese rumba 104, Afropop 110
+NG BJ TG | Nigerian and West African | talking drum, sekere shaker, balafon, kora, djembe | Afrobeats 104, Afrobeat funk horns 112
+GH CI LR SL BF | West African | balafon, highlife guitar, djembe, atenteben flute, kora, shekere | highlife pop 112, Afrobeats 104
+SN GM GN ML MR NE | Mande | kora, ngoni, balafon, djembe, sabar drums, calabash | desert blues rock 104, Afro pop mbalax 112
+SH GS FK TF PM AQ | South Atlantic and seafarers' | concertina, fiddle, accordion, tin whistle, acoustic guitar | folk pop 104, cinematic post-rock 94
+CA | Canadian | fiddle, accordion, acoustic guitar, spoons, mandolin, harmonica | Canadian indie rock 114, folk pop 104
+CA:QUEBEC | Quebecois | fiddle, foot percussion, accordion, jaw harp, spoons, piano | folk electronica 118, Montreal indie pop 112
+CA:MARITIME | Maritime Celtic | fiddle, bagpipes, accordion, bodhran, tin whistle, mandolin | East Coast folk rock 120, indie pop 108
+CA:NORTH US:AK | far northern | frame drum, fiddle, acoustic guitar, harmonica, small ice bells | northern ambient pop 92, indie folk 104
+CA:WEST US:NW | Pacific Northwest | acoustic guitar, cedar flute, cello, banjo, mandolin, rain stick | grunge-light indie rock 110, dream pop 96
+US | American | banjo, fiddle, acoustic guitar, harmonica, upright bass | Americana folk rock 108, indie pop 112
+US:CA | Californian | surf guitar, ukulele, mariachi trumpets, vibraphone, acoustic guitar | West Coast surf rock 124, G-funk lite 96, dream pop 100
+US:SW | American Southwest | Spanish guitar, wooden flute, mariachi trumpets, accordion, harmonica | desert rock 104, cumbia fusion 98
+US:ROCKIES | cowboy western | lap steel, acoustic guitar, harmonica, fiddle, upright bass | country rock 112, indie folk 100
+US:TEXAS | Texan | pedal steel, fiddle, Tex-Mex accordion, bajo sexto, twangy guitar | Texas country rock 116, Tejano pop 104
+US:MIDWEST | Midwestern | polka accordion, fiddle, church organ, acoustic guitar, brass | heartland rock 116, Chicago house 120
+US:LAKES | Great Lakes | Hammond organ, saxophone, fiddle, vibraphone, tambourine | Motown soul pop 112, Detroit electro funk 116
+US:LOUISIANA | Louisiana | Cajun accordion, washboard, trumpet, clarinet, sousaphone, fiddle | New Orleans brass funk 100, zydeco rock 120
+US:SOUTH | Southern | slide guitar, banjo, pedal steel, gospel organ, harmonica, fiddle | Memphis soul 104, Nashville country pop 108
+US:FLORIDA | Floridian | steel drums, congas, trumpet, acoustic guitar, marimba | Miami Latin pop 104, tropical yacht rock 100
+US:EAST | American East Coast | big band brass, clarinet, vibraphone, upright bass, violin | swing hip hop 98, New York nu-disco 114
+MX | Mexican mariachi | trumpets, violins, vihuela, guitarron, harp | nu-cumbia 98, Mexican indie pop 108
+MX:NORTH | northern Mexican norteno | accordion, bajo sexto, tuba, clarinet, trumpet | norteno electro 108, regional Mexican pop 112
+MX:GULF | Veracruz and Oaxacan son | jarana, requinto jarocho, harp, marimba, brass band | son jarocho electronica 104, nu-cumbia 98
+MX:YUCATAN BZ | Yucatan and Belizean | marimba, trova guitars, tunkul slit drum, garifuna drums, trumpet | tropical house 108, punta rock 118
+GT HN SV NI CR | Central American | marimba, chirimia flute, garifuna drums, guitar, accordion | nu-cumbia 98, Latin reggae 92
+PA CO | Colombian and Panamanian | gaita flutes, accordion, guacharaca scraper, tambora drums, tiple | electro cumbia 98, tropical pop 104
+CO:ANDES | Andean Colombian | tiple, bandola, guitar, bamboo flute, requinto | Colombian indie pop 104, nu-cumbia 96
+VE | Venezuelan | harp llanera, cuatro, maracas, bandola, tambores | joropo fusion 116, Latin pop 104
+GY SR GF | Guianese | steelpan, kaseko drums, acoustic guitar, saxophone, hand drums | soca-light 116, kaseko pop 112
+TT BB GD VC LC DM AG KN MS AI VG VI BM KY TC BS | Caribbean island | steelpan, scratch band banjo, ukulele, congas, goombay drums, trumpet | soca 118, calypso pop 112, reggae 88
+JM | Jamaican | mento banjo, rumba box, nyabinghi drums, saxophone, acoustic guitar | roots reggae 78, dancehall pop 98
+CU | Cuban | tres guitar, trumpet, congas, bongos, claves, piano | son timba 104, Afro-Cuban house 118
+DO HT PR | Antillean | cuatro, guira scraper, tambora, accordion, trumpet, bongos | merengue pop 124, tropical Latin pop 98
+MQ GP BL MF | French Antillean | gwo ka drums, clarinet, biguine piano, banjo, accordion | zouk 100, tropical house 108
+AW CW BQ SX | Dutch Caribbean | tambu drum, wiri scraper, steelpan, cuatro, caha di orgel | tumba pop 116, tropical Latin pop 100
+PE BO EC | Andean Peruvian | quena flute, zamponas panpipes, charango, bombo drum, Andean harp | electronic cumbia 98, Andean downtempo 90
+PE:COAST | Afro-Peruvian coastal | cajon, criollo guitar, cajita, quijada, trumpet | Afro-Peruvian electronica 104, chicha surf cumbia 108
+EC:GALAPAGOS | Pacific coast marimba | marimba, guitar, congas, bamboo flute, shakers | tropical downtempo 94, nu-cumbia 98
+PY | Paraguayan | Paraguayan harp, guitar, requinto, accordion | Latin pop 104, folk fusion 100
+BR | Brazilian | cavaquinho, pandeiro, nylon guitar, cuica, flute, surdo drum | bossa nova electronica 104, samba funk 108
+BR:NORTHEAST | northeast Brazilian | accordion, zabumba drum, triangle, pifano flute, rabeca fiddle, berimbau | forro pop 112, axe pop 120
+BR:AMAZON | Amazonian Brazilian | curimbo drums, flute, banjo, maracas, marajo percussion | carimbo guitarrada 112, tecnobrega-light 118
+BR:SOUTH UY | gaucho | accordion, nylon guitar, bombo leguero, candombe drums, violin | milonga electronica 96, candombe funk 104
+AR | Argentine tango | bandoneon, violin, piano, double bass, nylon guitar | electrotango 104, Argentine indie rock 112
+AR:NORTHWEST | Argentine folk | bombo leguero, charango, nylon guitar, violin, quena flute | folk electronica 100, chacarera rock 116
+AR:SOUTH CL:SOUTH | Patagonian | accordion, nylon guitar, bombo drum, violin, trompe jaw harp | Patagonian indie folk 100, cinematic post-rock 96
+CL | Chilean | guitar, Chilean harp, accordion, pandero, quena flute | cueca rock 116, Chilean synthpop 112
+CL:NORTH | Atacama Andean | zamponas panpipes, charango, brass band, bombo drum | Andean electronica 100, nu-cumbia 98

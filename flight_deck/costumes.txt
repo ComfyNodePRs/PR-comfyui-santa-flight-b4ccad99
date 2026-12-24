@@ -1,0 +1,150 @@
+# What Santa wears in each area: festive clothes of ordinary people there, in red and white so that he stays Santa.
+# areas | clothes | hat in words | drawn hat and its colour | drawn over the coat: poncho, cape, sash, lei + colour
+WS AS TO TV NU TK WF PF CK PN | a red island shirt with large white flower prints and a woven leaf mat around the waist | a wreath of red and white flowers on his head | flowers red | lei white
+CL:EASTER | a red and white woven cloak and a necklace of white shells | a wreath of white flowers on his head | flowers white | lei white
+US:HI | a red aloha shirt with white hibiscus flowers and a flower garland around his neck | a wide straw hat | straw straw | lei white
+FJ VU SB NC NR KI MH FM MP GU PW | a red island shirt with white leaf prints, a wrapped cloth around the waist and a shell necklace | a wide hat of woven palm leaves | straw straw | lei white
+PG | a red and white woven tunic with a colourful knotted string bag over the shoulder | a woven red and white cap | cap red | lei cream
+NZ | a red woollen farm shirt with white collar and cuffs | a wide straw hat | straw straw |
+AU NF | a red bush shirt with white collar and cuffs | a brown bush hat with a wide brim | brim brown |
+AU:NORTH CX CC | a red summer shirt with white palm prints | a wide straw hat | straw straw |
+JP | a red haori kimono coat with white cranes over a white kimono, with a wide sash | a round straw hat | cone straw | sash white
+JP:OKINAWA | a red kimono with bright white flower patterns and a wide sash | a round straw hat | cone straw | sash white
+JP:NORTH | a thick red quilted hanten coat with white snowflake patterns and a white scarf | a round straw hat | cone straw | cape white
+KR | a long red hanbok coat over wide white trousers, with a white ribbon on the chest | a black Korean hat with a wide brim | brim black | sash white
+TW | a red jacket with white woven patterns and cloth knot buttons | a wide cone-shaped straw hat | cone straw |
+HK MO CN:SOUTH | a red silk jacket with white cuffs and golden knot buttons | a round red silk cap | cap red | sash gold
+CN | a padded red silk jacket with white fur edges and golden knot buttons | a round red silk cap | cap red | sash gold
+CN:WEST | a long red silk coat with fine white stripes and a sash | a square embroidered cap | cap green | sash white
+CN:TIBET BT | a thick red wool coat with white fleece edges, tied with a sash | a round fur hat | fur red | sash white
+CN:YUNNAN | a red embroidered jacket with white fringes | a red cloth wrapped around his head | turban red | sash white
+MN RU:STEPPE | a long red silk deel coat with white fleece edges and a wide golden sash | a pointed red hat with a fur edge | fur red | sash gold
+VN | a long red ao dai tunic with white embroidery over white trousers | a cone-shaped leaf hat | cone straw |
+KH LA | a red silk shirt with white embroidery and a red and white checked scarf around his neck | a wide straw hat | straw straw | cape white
+TH | a red silk shirt with golden edges and a white sash across the chest | a wide straw hat | cone straw | sash gold
+MM | a red cotton jacket with cloth knot buttons and a red and white checked longyi around the waist | a light cloth wrapped around his head | turban cream | sash white
+MY SG BN | a red Malay shirt with white buttons and a golden songket cloth around the waist | a round black velvet cap | cap black | sash gold
+MY:BORNEO ID:BORNEO BN:X | a red vest with white bead patterns over a white shirt | a wide woven rattan hat | cone straw |
+ID ID:JAVA | a red batik shirt with fine white patterns | a folded batik cap | cap brown | sash gold
+ID:BALI | a white jacket over a red and gold sarong, with a yellow sash | a folded red cloth tied around his head | turban red | sash yellow
+ID:SUMATRA | a red velvet jacket with golden thread over white trousers | a folded red and gold cap | cap red | sash gold
+ID:SULAWESI | a white jacket with a red checked silk sarong | a round cap with a golden edge | cap black | sash white
+ID:EAST TL | a hand-woven red and white ikat shawl over a white shirt | a wide palm-leaf hat | straw straw | cape white
+PH | a red barong shirt with fine white embroidery | a wide round salakot hat | cone straw |
+PH:SOUTH | a red silk jacket with white edges and a woven cloth over the shoulder | a folded red and gold head cloth | turban red | sash gold
+IN | a long red kurta with white embroidery and a white shawl | a festive red and white turban | turban red | cape white
+IN:SOUTH | a red silk shirt, a white dhoti with a golden border and a white shawl | a white turban with a red border | turban white | cape white
+IN:GOA | a red linen shirt with white edges | a wide straw hat | straw straw |
+IN:WEST | a red and white tunic with mirror embroidery and wide white trousers | a large red turban with white dots | turban red | sash white
+IN:NORTH | a long red kurta with a white shawl full of bright flower embroidery | a festive red turban | turban red | cape white
+IN:EAST BD | a long red panjabi shirt and a white shawl with a red border | a red and white checked cloth wrapped around his head | turban white | cape white
+LK MV | a white tunic with red braid over a red sarong | a wide straw hat | straw straw | sash white
+NP | a red shirt with crossed front, a grey waistcoat and a white shawl | a patterned Nepali cap | cap pink | cape white
+PK | a red waistcoat over a long white shirt and a red and white block-printed shawl | a round embroidered cap with mirrors | cap red | cape white
+AF TJ | a long red and white striped coat with a sash | a flat round wool hat | beret brown | sash white
+UZ TM KG KZ | a long quilted red coat with white embroidery and a wide sash | an embroidered white felt hat | felt white | sash white
+IR | a long red coat with white paisley embroidery and a wide shawl belt | a round felt hat | felt brown | sash white
+IR:SOUTH | a red waistcoat over a long white shirt | a light cloth wrapped around his head | turban white |
+IQ SY JO LB PS | a red cloak with white embroidery over a long white shirt | a red and white checked headscarf | headcloth white | cape white
+KW QA BH AE SA | a red cloak with golden edges over a long white robe | a red and white checked headscarf with a black cord | headcloth white | cape white
+OM YE | a red cloak with golden edges over a long white robe | a round embroidered cap | cap white | cape white
+TR | a red embroidered waistcoat over a white shirt, with a wide sash | a round felt hat | felt brown | sash white
+TR:WEST | a short red jacket with golden embroidery over a white shirt, with a wide striped sash | a red cap with a flowered scarf around it | cap red | sash white
+TR:BLACKSEA | a red wool jacket with a silver chain over a white shirt | a dark cloth knotted around his head | turban black | sash white
+CY IL GR:ISLANDS | a red embroidered waistcoat over a wide white shirt, with a sash | a dark fisherman's cap | beret black | sash white
+GR | a red embroidered waistcoat over a wide white shirt, with a sash | a red felt cap with a tassel | cap red | sash white
+GR:CRETE | a red waistcoat over a white shirt, with a wide sash and high white boots | a dark knotted headscarf with fringes | turban black | sash white
+GE | a long red wool coat with white braid | a small round felt cap | felt grey | sash white
+AM | a long red coat with white fur edges and a woven belt | a tall fur hat | fur white | sash gold
+AZ | a long red coat with white embroidery and a woven belt | a tall black fur hat | fur black | sash gold
+RU UA BY | a red sheepskin coat with white fur edges and bright embroidery | a red hat with a white fur edge | fur red | sash white
+RU:CAUCASUS | a long red coat with a high white collar and a leather belt | a tall white fur hat | fur white |
+RU:SIBERIA RU:EAST | a thick red fur coat with white patterns along the hem, and fur mittens | a large fur hat with ear flaps | fur brown |
+EE LV LT | a red wool coat with white star patterns, a woven belt and patterned mittens | a red and white knitted cap | pompom red | sash white
+FI AX | a red felt coat with white edges and a striped woven belt | a red wool cap | pompom red | sash white
+FI:NORTH SE:NORTH NO:NORTH SJ | a thick red wool coat with white fur edges, a knitted scarf and fur boots | a large fur hat with ear flaps | fur grey | cape white
+SE | a red wool coat with white embroidery and grey knitted mittens | a long red wool cap | pompom red |
+NO | a red knitted jacket with white snowflake patterns and silver buttons | a long red wool cap | pompom red |
+DK FO | a red knitted jacket with small white patterns and silver buttons | a red knitted cap | pompom red |
+IS GL | a red hooded anorak with white fur edges, and sealskin boots | a wide hood with white fur | hood red |
+GB:SCOTLAND | a red tartan kilt, a white wool jumper and a tartan cloth over the shoulder | a red Scottish bonnet with a white pompom | beret red | cape green
+GB:WALES | a red wool coat and a white and red woven Welsh blanket around the shoulders | a flat wool cap | beret grey | cape white
+GB:CORNWALL IM | a red fisherman's smock over a thick white knitted jumper | a red knitted cap | pompom red |
+IE GB:ULSTER | a red tweed coat over a thick white cable-knit Aran jumper | a flat tweed cap | beret brown |
+FR:BRITTANY | a red sailor's jacket over a red and white striped shirt | a round wool beret | beret black |
+FR:SOUTH MC | a red shepherd's cape over a white shirt, with a sash | a wide black felt hat | brim black | cape red
+FR:CORSICA | a red velvet waistcoat over a white shirt, with a shepherd's cape | a dark beret | beret black | cape white
+AT CH LI SI | a red loden coat with white embroidery and horn buttons | a green felt hat with a feather | brim green |
+CZ SK PL | a red embroidered waistcoat over a white shirt, with a short sheepskin coat | a round hat with a white fur edge | fur red | sash white
+HU RO MD | a red embroidered waistcoat over a wide white shirt, with a sheepskin over the shoulders | a tall black lambskin cap | fur black | cape white
+BG MK RS ME BA XK AL | a red embroidered waistcoat over a white wool shirt, with a woven sash | a white felt cap | felt white | sash white
+HR | a red waistcoat with white embroidery over a white shirt, with a sash | a small round red cap | cap red | sash white
+IT:SOUTH | a red velvet jacket over a white shirt, with a wide sash | a long red knitted cap | pompom red | sash white
+IT:SICILY MT | a red velvet waistcoat over a white shirt, with a white sash | a dark flat cap | beret black | sash white
+IT:SARDINIA | a red and black wool waistcoat over a wide white shirt | a long black wool cap | pompom black | sash white
+ES:SOUTH | a short red jacket over a white ruffled shirt, with a wide sash | a flat black hat with a stiff brim | brim black | sash white
+ES:NORTH | a red wool jacket over a white shirt, with a red sash and a white neckerchief | a wide black beret | beret black | sash white
+ES:EAST AD | a red waistcoat over a white shirt, with a wide sash | a long red barretina cap | hood red | sash white
+ES:CANARY | a red waistcoat over a white shirt, with a striped sash | a dark felt hat with a brim | brim black | sash white
+PT | a red waistcoat over a white shirt, with a red sash | a long green and red knitted cap | pompom green | sash white
+PT:ISLANDS | a red wool cape with white stripes over a white shirt | a pointed knitted cap with ear flaps | chullo red | cape white
+CV ST GW | a hand-woven red and white cloth over a white linen shirt | a straw hat | straw straw | cape white
+MA EH | a long red hooded djellaba with fine white stripes | a red fez with a tassel | fez red |
+DZ TN LY | a long red and white wool cloak with a hood over a white shirt | a soft red felt cap | fez red | cape white
+EG | a long red galabeya with white embroidery and a white scarf | a white cloth wrapped around his head | turban white | cape white
+EG:NUBIA SD | a long white robe with red embroidery and a red shawl | a large white turban | turban white | cape white
+ET ER DJ SO | a white cotton shawl with a red woven border over a long red coat | a white cloth wrapped around his head | turban white | cape white
+KE UG RW BI | a red checked shuka blanket over a white shirt and a collar of white and red beads | a cap covered with small beads | cap red | cape red
+TZ | a red shuka blanket with white stripes over a white shirt and a collar of coloured beads | a cap covered with small beads | cap red | cape red
+TZ:ZANZIBAR KM YT | a long red kanzu robe with white embroidery on the chest | a round white embroidered kofia cap | cap white |
+MG | a red and white striped lamba cloth over a white shirt | a straw hat | straw straw | cape white
+MU RE SC | a red summer shirt with white flowers and wide white trousers | a wide straw hat | straw straw |
+MZ MW ZM ZW | a red shirt of printed cotton with large white patterns | a wide straw hat | straw straw | sash white
+ZA BW LS SZ NA | a red and white patterned wool blanket around the shoulders | a cone-shaped grass hat with a knot on top | cone straw | poncho red
+ZA:CAPE | a red and white striped satin carnival jacket | a white straw hat with a red ribbon | straw white |
+AO | a red shirt of printed cotton with large white patterns | a round cap of the same cloth | cap red |
+CD CG GA GQ CM CF TD | a long red shirt of printed cotton with large white patterns | a round cap of the same cloth | cap red |
+NG BJ TG | a wide red agbada robe with white embroidery | a folded red and white cap | cap red |
+GH CI LR SL BF | a red, white and gold woven kente cloth over one shoulder and a white shirt | a round woven cap | cap gold | cape gold
+SN GM GN ML MR NE | a wide red boubou robe with white embroidery | a round embroidered cap | cap white |
+SH GS FK TF PM AQ | a thick red seaman's jumper under a red oilskin coat with a white lining | a red knitted cap | pompom red |
+CA | a red and white checked lumberjack coat with a fleece collar | a fur hat with ear flaps | fur brown |
+CA:QUEBEC | a long red wool coat with white stripes and a woven arrow sash | a red knitted tuque | pompom red | sash white
+CA:MARITIME | a thick red fisherman's jumper with white patterns and a white scarf | a red knitted cap | pompom red |
+CA:NORTH US:AK | a thick red parka with a white fur edge and fur mittens | a wide hood with white fur | hood red |
+CA:WEST US:NW | a red and white checked wool coat with leather boots | a red knitted cap | pompom red |
+US:CA | a red summer shirt with white palm prints and sunglasses pushed up on his forehead | a straw hat | straw straw |
+US:SW | a red shirt with white stitching and a striped woven poncho | a wide brown felt hat | brim brown | poncho red
+US:ROCKIES | a red western coat with a white fleece collar and cowboy boots | a brown cowboy hat | brim brown |
+US:TEXAS | a red western shirt with white stitching, a big silver belt buckle and cowboy boots | a white cowboy hat | brim white |
+US:LOUISIANA | a red shirt with white braces and long strings of shining beads | a straw hat with a red ribbon | straw straw | lei gold
+US:SOUTH | a red and white checked flannel shirt with braces | a wide straw hat | straw straw |
+US:FLORIDA | a red summer shirt with white flamingos | a straw hat | straw straw |
+MX | a short red charro jacket with white embroidery and a big white bow tie | a wide red sombrero with white embroidery | sombrero red |
+MX:NORTH | a red western jacket with white fringes and a belt with a big buckle | a white cowboy hat | brim white |
+MX:GULF | a white guayabera shirt with a red neckerchief and a red sash | a straw hat | straw straw | sash white
+MX:YUCATAN BZ | a white guayabera shirt with a red neckerchief and a red sash | a straw hat | straw straw | sash white
+GT HN SV NI CR | a red hand-woven jacket with small white patterns and a wide sash | a straw hat | straw straw | sash white
+PA CO | a white linen shirt with a red neckerchief and a woven shoulder bag | a straw hat with dark woven stripes | straw straw | sash white
+CO:ANDES | a red wool ruana poncho with white stripes | a dark felt hat with a brim | brim black | poncho red
+VE | a red liqui-liqui suit with white edges | a wide light hat | brim white |
+GY SR GF | a red shirt with large white prints | a wide straw hat | straw straw |
+TT BB GD VC LC DM AG KN MS AI VG VI BM KY TC BS | a red and white madras-checked shirt with a white neckerchief | a wide straw hat | straw straw | sash white
+JM | a red and white bandana-checked shirt with a white neckerchief | a wide straw hat | straw straw | sash white
+CU | a red guayabera shirt with fine white pleats | a light straw hat | straw white |
+DO HT PR | a red guayabera shirt with fine white pleats | a frayed palm-leaf straw hat | straw straw |
+MQ GP BL MF | a red and white madras-checked shirt with a white neckerchief | a wide straw hat | straw straw | sash white
+AW CW BQ SX | a red summer shirt with white cactus prints | a wide straw hat | straw straw |
+PE BO EC | a red alpaca poncho with white woven patterns | a knitted red and white chullo cap with ear flaps | chullo red | poncho red
+PE:COAST | a white linen poncho over a red shirt, with a red scarf | a wide white straw hat | straw white | poncho white
+EC:GALAPAGOS | a red linen shirt with white embroidery | a white Panama hat | straw white |
+PY | a red shirt with fine white lace embroidery and a striped sash | a straw hat | straw straw | sash white
+BR | a red summer shirt with white palm prints and rolled-up white trousers | a wide straw hat | straw straw |
+BR:NORTHEAST | a red shirt under a white-stitched leather vest | a round leather hat with a turned-up brim | brim brown |
+BR:AMAZON | a red shirt with white leaf prints | a hat of woven palm leaves | straw straw |
+BR:SOUTH UY | a red gaucho poncho with white stripes, wide trousers and leather boots | a black gaucho hat with a flat brim | brim black | poncho red
+AR | a red gaucho poncho with white stripes, wide trousers and leather boots | a black gaucho hat with a flat brim | brim black | poncho red
+AR:NORTHWEST | a deep red wool poncho with a white fringe | a wide dark felt hat | brim black | poncho red
+AR:SOUTH CL:SOUTH | a red wool poncho with white patterns over a sheepskin vest | a wide wool beret | beret black | poncho red
+CL | a short red huaso poncho with white stripes and a sash | a flat straw hat with a stiff brim | straw straw | poncho red
+CL:NORTH | a red alpaca poncho with white patterns | a knitted cap with ear flaps | chullo red | poncho red

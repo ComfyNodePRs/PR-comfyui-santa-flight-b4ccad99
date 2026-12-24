@@ -1,0 +1,71 @@
+[project]
+name = "comfyui-santa-flight"
+version = "1.0.0"
+description = "Type any place on Earth, or let it pick one, and press Run: a film of Santa flying over its real streets tonight, in local clothes, dropping traditional presents, with music of the area. A local language model (Gemma or Qwen, through ComfyUI's own text generation) writes the prompts from the real weather, map and customs. Works with no AI models too. Free public data, no account, no API key."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# MUST be a STATIC list, kept in step with requirements.txt by hand (a test
+# checks). The Comfy Registry reads this literal field and does not evaluate
+# dynamic dependencies. Torch is deliberately absent: ComfyUI manages its own.
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.1",
+    # Brings its own ffmpeg; one already on the computer is used first.
+    "imageio-ffmpeg>=0.5",
+    # Reads the size and length of a film where there is no ffprobe. ComfyUI brings it along;
+    # no version, so nothing is changed there.
+    "av",
+    # Local times: Windows and slim containers have no time zone data of their own.
+    "tzdata>=2024.1",
+]
+authors = [{ name = "Jeffrey A. Brick" }]
+keywords = ["comfyui", "comfyui-nodes", "comfyui-custom-node", "christmas", "santa", "local-llm", "gemma", "qwen", "stable-audio", "ltx-video", "z-image", "maps", "weather", "video-generation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+
+[project.urls]
+Homepage = "https://github.com/jbrick2070/comfyui-santa-flight"
+Repository = "https://github.com/jbrick2070/comfyui-santa-flight"
+Documentation = "https://github.com/jbrick2070/comfyui-santa-flight#readme"
+Issues = "https://github.com/jbrick2070/comfyui-santa-flight/issues"
+
+[tool.comfy]
+PublisherId = "fluxus"
+DisplayName = "Santa Flight"
+Icon = "https://cdn.jsdelivr.net/gh/jbrick2070/comfyui-santa-flight@main/assets/icon_400.png"
+Banner = "https://cdn.jsdelivr.net/gh/jbrick2070/comfyui-santa-flight@main/assets/banner.jpg"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+# E/F: correctness. S: flake8-bandit security rules, which is what
+# `comfy node validate` and the registry scanner care about.
+select = ["E", "F", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Dev-only, never shipped (.comfyignore): tests assert and the oracle runs git.
+"tests/**" = ["S101", "S603", "S607"]
+"scripts/**" = ["S603", "S607"]
+# Copied verbatim from Old-Time Radio; kept identical so they can be re-synced.
+# S110: deliberate best-effort cleanup. S324: sha1 only names temp files.
+"flight_deck/_shared/**" = ["S110", "S324", "F401"]
+"flight_deck/_video/**" = ["S110", "S324", "F401"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

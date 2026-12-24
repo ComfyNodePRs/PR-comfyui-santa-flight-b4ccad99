@@ -1,0 +1,12 @@
+# Films and sounds are output, not source
+*.mp4
+*.wav
+*.flac
+*.part
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.santa_flight_state/
+.claude/

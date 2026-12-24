@@ -1,0 +1,294 @@
+{
+ "last_node_id": 5,
+ "last_link_id": 4,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SantaFlight_Plan",
+   "pos": [
+    620,
+    0
+   ],
+   "size": [
+    380,
+    330
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "summary",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Plan"
+   },
+   "widgets_values": [
+    "Puno, PE",
+    false,
+    1,
+    "randomize",
+    0,
+    60,
+    "today",
+    true,
+    true,
+    true
+   ],
+   "color": "#9a7a1c",
+   "bgcolor": "#5f4b12",
+   "title": "Santa Flight: Pick a Place"
+  },
+  {
+   "id": 3,
+   "type": "SantaFlight_Director",
+   "pos": [
+    420,
+    460
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 1
+    },
+    {
+     "name": "language_model",
+     "type": "CLIP",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "links": [
+      2,
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "music_prompt",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 1
+    },
+    {
+     "name": "music_seconds",
+     "type": "FLOAT",
+     "links": [],
+     "slot_index": 2
+    },
+    {
+     "name": "notes",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 3
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Director"
+   },
+   "widgets_values": [
+    1,
+    "randomize"
+   ],
+   "color": "#9b2230",
+   "bgcolor": "#5f141d",
+   "title": "Santa Flight: Director (local LLM)"
+  },
+  {
+   "id": 4,
+   "type": "SantaFlight_Clips",
+   "pos": [
+    840,
+    460
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "clips",
+     "type": "SANTA_FLIGHT_CLIPS",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Clips"
+   },
+   "widgets_values": [
+    "16gb",
+    1,
+    "randomize"
+   ],
+   "color": "#1f6b3f",
+   "bgcolor": "#12402a",
+   "title": "Santa Flight: Make the Clips"
+  },
+  {
+   "id": 5,
+   "type": "SantaFlight_Film",
+   "pos": [
+    620,
+    840
+   ],
+   "size": [
+    380,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "story",
+     "type": "SANTA_FLIGHT_STORY",
+     "link": 3
+    },
+    {
+     "name": "clips",
+     "type": "SANTA_FLIGHT_CLIPS",
+     "link": 4
+    },
+    {
+     "name": "music",
+     "type": "AUDIO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "film_path",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SantaFlight_Film"
+   },
+   "widgets_values": [
+    "santa_flight",
+    true,
+    true
+   ],
+   "color": "#6b4a2e",
+   "bgcolor": "#40291a",
+   "title": "Santa Flight: Finish the Film"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   2,
+   3,
+   0,
+   4,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "SANTA_FLIGHT_STORY"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "SANTA_FLIGHT_CLIPS"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "★ Pick a place",
+   "bounding": [
+    580,
+    -90,
+    460,
+    440
+   ],
+   "color": "#b58b1b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "What happens there tonight",
+   "bounding": [
+    380,
+    370,
+    880,
+    370
+   ],
+   "color": "#2f8f57",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "The film",
+   "bounding": [
+    580,
+    750,
+    460,
+    530
+   ],
+   "color": "#6b4a2e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

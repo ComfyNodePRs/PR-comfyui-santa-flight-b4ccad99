@@ -1,0 +1,6 @@
+# Left out of the Comfy Registry bundle. Same syntax as .gitignore.
+tests/
+scripts/
+.github/
+.claude/
+assets/
