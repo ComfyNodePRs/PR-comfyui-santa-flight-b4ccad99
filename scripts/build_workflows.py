@@ -38,14 +38,14 @@ NATIVE = {
 # A Christmas tree, read from the top down: a star, two rows of branches, the presents under it, and a trunk.
 GOLD, GREEN, RED, BROWN = (("#9a7a1c", "#5f4b12"), ("#1f6b3f", "#12402a"), ("#9b2230", "#5f141d"), ("#6b4a2e", "#40291a"))
 LOOKS = {
-    1: ((620, 0, 380, 330), GOLD), 2: ((180, 460, 380, 130), GREEN), 3: ((620, 460, 380, 300), RED), 4: ((1060, 460, 380, 150), GREEN),
-    10: ((-260, 920, 320, 110), GREEN), 11: ((-260, 1080, 320, 130), GREEN), 12: ((100, 920, 320, 160), RED), 13: ((100, 1130, 320, 180), GREEN),
-    14: ((460, 920, 300, 130), GREEN), 15: ((460, 1100, 300, 110), RED), 16: ((800, 920, 320, 270), RED), 17: ((1160, 920, 260, 80), GREEN),
-    5: ((620, 1420, 380, 420), BROWN)}
-LOOKS_DRAWN = {1: LOOKS[1], 3: ((420, 460, 380, 260), RED), 4: ((840, 460, 380, 150), GREEN), 5: ((620, 840, 380, 420), BROWN)}
-ROWS = [("\u2605 Pick a place", (580, -90, 460, 440), "#b58b1b"), ("A local language model writes the prompts, local models make the clips", (140, 370, 1340, 410), "#2f8f57"),
-        ("Music of the area, new every time", (-300, 830, 1760, 500), "#2f8f57"), ("The film", (580, 1330, 460, 530), "#6b4a2e")]
-ROWS_DRAWN = [("\u2605 Pick a place", (580, -90, 460, 440), "#b58b1b"), ("What happens there tonight", (380, 370, 880, 370), "#2f8f57"), ("The film", (580, 750, 460, 530), "#6b4a2e")]
+    1: ((620, 0, 380, 330), GOLD), 2: ((180, 460, 380, 130), GREEN), 3: ((620, 460, 380, 420), RED), 4: ((1060, 460, 380, 150), GREEN),
+    10: ((-260, 1040, 320, 110), GREEN), 11: ((-260, 1200, 320, 130), GREEN), 12: ((100, 1040, 320, 160), RED), 13: ((100, 1250, 320, 180), GREEN),
+    14: ((460, 1040, 300, 130), GREEN), 15: ((460, 1220, 300, 110), RED), 16: ((800, 1040, 320, 270), RED), 17: ((1160, 1040, 260, 80), GREEN),
+    5: ((620, 1540, 380, 420), BROWN)}
+LOOKS_DRAWN = {1: LOOKS[1], 3: ((420, 460, 380, 380), RED), 4: ((840, 460, 380, 150), GREEN), 5: ((620, 960, 380, 420), BROWN)}
+ROWS = [("\u2605 Pick a place", (580, -90, 460, 440), "#b58b1b"), ("A local language model writes the prompts, local models make the clips", (140, 370, 1340, 530), "#2f8f57"),
+        ("Music of the area, new every time", (-300, 950, 1760, 500), "#2f8f57"), ("The film", (580, 1450, 460, 530), "#6b4a2e")]
+ROWS_DRAWN = [("\u2605 Pick a place", (580, -90, 460, 440), "#b58b1b"), ("What happens there tonight", (380, 370, 880, 490), "#2f8f57"), ("The film", (580, 870, 460, 530), "#6b4a2e")]
 
 
 def load_pack():

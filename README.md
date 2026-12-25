@@ -11,6 +11,12 @@ the real roofs, with music that mixes the area's folk instruments and its modern
 * **Your own language model directs it.** Gemma or Qwen, run by ComfyUI itself, writes new
   prompts every time: the art style, Santa's clothes, the presents, every scene and the music.
   No extra program, no server, no API key.
+* **A flight path past real sights.** The model gets real landmarks of the town, thinks up an idea
+  for this one flight and picks the ones Santa passes, in one zigzag. A new seed gives a new flight.
+* **Your own ideas.** Type what you want to see into `your_ideas`, in your own words: an art style,
+  a sight, clothes, presents, music. The model follows them, so your film looks like nobody else's.
+  For example: *Everything painted like old blue and white tiles, with a little gold. Fly past the
+  Belem Tower.* Sights you name are found up to 15 km from the place.
 * **It knows the place.** The model gets notes it can rely on: tonight's forecast, the map, who
   brings the presents in that country and how they travel, the local clothes, the local
   instruments and a tempo.
@@ -53,8 +59,8 @@ the real roofs, with music that mixes the area's folk instruments and its modern
 
 | Node | What it does |
 |---|---|
-| **Pick a Place** | Finds the place, fetches the forecast, the map, a satellite film and a nearby public camera, finds out who comes there tonight, and plans the film. `ai_clips` is how many clips the models make (0 to 3). `era` can be set to `around 1900`. |
-| **Director (local LLM)** | Connect ComfyUI's own **Load CLIP** node with Gemma or Qwen. The model answers short questions about each scene, and every answer is checked: a wrong one is asked again, and after that code writes that one. Its prompts are shown on the node. Without a model, code writes all of them. |
+| **Pick a Place** | Finds the place, fetches the forecast, the map, a satellite film and a nearby public camera, finds out who comes there tonight, and plans the film. `ai_clips` is how many clips the models make (0 to 6); each is another stop of the flight path. `era` can be set to `around 1900`. |
+| **Director (local LLM)** | Connect ComfyUI's own **Load CLIP** node with Gemma or Qwen. The model first plans the flight path, then answers short questions about each scene, and every answer is checked: a wrong one is asked again, and after that code writes that one. Its prompts are shown on the node. Type into `your_ideas` to steer it, or leave it empty. Without a model, code writes all of them. |
 | **Make the Clips** | Z-Image Turbo paints the stills and LTX moves them. Satellite and camera pictures stay real, and the town is drawn from the map. |
 | **Finish the Film** | Joins the globe, the clips and the flight over the real streets, and lays the music under them at an even loudness. |
 
@@ -71,8 +77,8 @@ The music comes from ComfyUI's own nodes with Stable Audio 3 in the example work
 Other text models that ComfyUI can load should work as well: pick the file in **Load CLIP**, type
 `stable_diffusion`. ComfyUI moves the model out of the card's memory before the pictures are made.
 
-What the model may not decide: the weather and the hour (they come from the forecast), the way the
-sleigh faces, and that everything is fit for the whole family.
+What the model may not decide, and your ideas cannot change: the weather and the hour (they come from
+the forecast), the way the sleigh faces, and that everything is fit for the whole family.
 
 ## Who comes
 
@@ -100,6 +106,7 @@ them if you publish a film.
 | Cameras | Caltrans; City of Austin; Icelandic Road and Coastal Administration; Fintraffic / digitraffic.fi; LTA via data.gov.sg; Powered by TfL Open Data | see each operator |
 | Streets, buildings, water | OpenStreetMap contributors, OpenMapTiles, via OpenFreeMap | ODbL, credit required |
 | Roof shapes, sights | OpenStreetMap contributors, via the Overpass API | ODbL, credit required |
+| Sights of the flight path | Wikipedia: names, positions and short descriptions | CC BY-SA 4.0, credit required |
 | Heights | Mapzen terrain tiles (AWS Open Data), from [these sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) | credit required |
 | Satellite | NASA GIBS / Worldview; GeoColor by CIRA / NOAA | public, credit requested |
 | Globe outlines | Natural Earth (bundled) | public domain |
@@ -123,7 +130,7 @@ your use.
 | Workflow | Result |
 |---|---|
 | 1, no AI models | Complete films on Windows 11: New York City in 2.5 to 3.5 minutes, Puno (Peru) in about 1.5 minutes |
-| 2, 16 GB | A complete film of Puno in about 12 minutes on an RTX 5080 Laptop with 16 GB. ComfyUI used 15.6 GB of the card, since it takes what is free |
+| 2, 16 GB | A complete film of Puno in about 12 minutes on an RTX 5080 Laptop with 16 GB. ComfyUI used 15.6 GB of the card, since it takes what is free. A film of Lisbon with three stops, made just before the last small fixes of 1.1.0, took 53 minutes on the same computer while other programs kept it busy. Six clips have only been tested without the models |
 | 3, 8 GB | **No complete film yet.** Language model, pictures, clips and music ran on the 16 GB card with ComfyUI told to leave half of its memory free, and that test stopped before the film was joined. It has not run on a real 8 GB card. Reports are welcome |
 
 Tested with ComfyUI 0.49.2, Python 3.12 and PyTorch 2.10. The automated tests also pass on macOS. The

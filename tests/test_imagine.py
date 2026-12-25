@@ -76,6 +76,34 @@ def test_the_ai_clips_come_last_and_the_drawn_ones_show_the_whole_day(monkeypatc
     json.dumps(shots)
 
 
+@pytest.mark.parametrize("cameras", [0, 1, 2])
+@pytest.mark.parametrize("satellite", [True, False])
+@pytest.mark.parametrize("ai_clips", range(7))
+def test_every_ai_clip_is_made_and_nothing_real_is_replaced(monkeypatch, state_dir, ai_clips, satellite, cameras):
+    from PIL import Image
+
+    from flight_deck import net, scene
+
+    def refuse(url, **_k):
+        raise net.FetchError("no network in this test: " + url)
+
+    picture = Image.new("RGB", (1664, 960))
+    camera = (SimpleNamespace(name="Quay", provider="x", id="1", distance_km=1.0), SimpleNamespace(jpeg=b"", observed_at=None),
+              SimpleNamespace(name="Road office", drives_on_left=False, credit_on=lambda _day: "Road office"))
+    monkeypatch.setattr(net, "fetch", refuse)
+    monkeypatch.setattr(scene, "_satellite_film", lambda *_a: ({"frames": 240}, scene.SATELLITE_LABEL, picture) if satellite else None)
+    monkeypatch.setattr(scene, "_satellite", lambda *_a: None)
+    monkeypatch.setattr(scene.synthetic_still, "render", lambda *_a, **_k: picture)
+    monkeypatch.setattr(scene, "_save_still", lambda _img, _run, sid: f"stills/{sid}.png")
+    monkeypatch.setattr(scene, "_try_cameras", lambda _bundle, wanted, _notes: [camera] * min(wanted, cameras))
+    monkeypatch.setattr(scene.camera_health, "decode", lambda _jpeg: picture)
+    bundle = {"run_id": "", "location": SEA, "lanes": {}, "credits": [], "created_at": 1797979200.0}
+    bundle["santa"] = santa.plan(bundle, contracts.SANTA_NOW, 1797979200.0, use_map=False)
+    shots, _credits, _notes = scene.choose_scenes(bundle, ai_clips, use_map=False)
+    assert [("ai" in s) for s in shots] == [False] * 2 + [True] * ai_clips
+    assert sum(s["source_kind"] == contracts.SRC_SATELLITE for s in shots) == int(satellite) and all(s["source_kind"] == contracts.SRC_SYNTHETIC for s in shots[2:])
+
+
 # ---------------- the files ----------------
 def _install(folder, *names):
     entries = {f.name: f for choices in weights.STILL_FILES.values() for f in choices}

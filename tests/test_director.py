@@ -10,8 +10,9 @@ import pytest
 from flight_deck import contracts, director, geo, imagine, music_notes, santa
 from tests.test_santa import EVE, _bundle, _everyone
 
+FIRST = {"known_for": "Puno lies on the shore of Lake Titicaca, known for reed boats, red roofs and the wide water between brown hills.",
+         "idea": "The sleigh races the reed boats across the dark lake and every boat lights a lamp"}
 GOOD = {
-    "known_for": "Puno lies on the shore of Lake Titicaca, known for reed boats, red roofs and the wide water between brown hills.",
     "style": "Aymara woven textile picture with bright wool threads, deep reds and blues and stepped patterns",
     "costume": "a red alpaca poncho with white woven patterns and a red and white knitted chullo cap with ear flaps",
     "present_1": "A carved wooden llama", "present_2": "a little zampona pan flute", "present_3": "a bag of puffed corn sweets.",
@@ -53,11 +54,11 @@ def _stills(story: dict) -> list[str]:
 # ---------------- with a model ----------------
 def test_a_good_answer_is_used_and_asked_for_once():
     story = _story()
-    model = _Model(_good(story))
+    model = _Model(FIRST, _good(story))
     told, music, notes = director.direct(story, model, 1)
-    assert len(model.asked) == 1 and {s["ai"]["written"]["by"] for s in told["shots"] if s.get("ai")} == {"ai"}
+    assert len(model.asked) == 2 and "The idea of this flight: The sleigh races the reed boats" in model.asked[1] and {s["ai"]["written"]["by"] for s in told["shots"] if s.get("ai")} == {"ai"}
     first, second, third = _stills(told)
-    assert all(s.startswith("Aymara woven textile picture") and "Reed boats rock" in s for s in (first, second, third))
+    assert all("in this one style: Aymara woven textile picture" in s and "Reed boats rock" in s for s in (first, second, third))
     assert "facing right" in first and "facing left" in third and "red alpaca poncho" in first and "glowing red nose" in first
     assert "a carved wooden llama, a little zampona pan flute and a bag of puffed corn sweets" in second and "Santa" not in second
     assert music.endswith(" BPM.") and "Instrumental" in music and told["music"] == music and "built-in" not in notes
@@ -68,9 +69,9 @@ def test_only_the_wrong_part_is_asked_for_again_and_told_why():
     story = _story()
     bad = _good(story)
     bad["costume"] = "a blue raincoat with silver buttons and rubber boots"
-    model = _Model(bad, {"costume": GOOD["costume"]})
+    model = _Model(FIRST, bad, {"costume": GOOD["costume"]})
     told, _music, _notes = director.direct(story, model, 1)
-    assert "red and white is missing" in model.asked[1] and '"costume":' in model.asked[1] and '"present_1"' not in model.asked[1] and "Known for: Puno lies" in model.asked[1]
+    assert "red and white is missing" in model.asked[2] and '"costume":' in model.asked[2] and '"present_1"' not in model.asked[2] and "Known for: Puno lies" in model.asked[2]
     assert "red alpaca poncho" in _stills(told)[0] and told["shots"][1]["ai"]["written"]["by"] == "ai"
 
 
@@ -78,9 +79,9 @@ def test_the_good_parts_of_a_bad_scene_are_kept():
     story = _story()
     bad = _good(story)
     bad["scene_2_action"] = "drifting down in heavy snowfall between the houses"
-    model = _Model(bad, {"scene_2_action": bad["scene_2_action"]})
+    model = _Model(FIRST, bad, {"scene_2_action": bad["scene_2_action"]})
     told, _music, notes = director.direct(story, model, 1)
-    assert '"scene_2_action":' in model.asked[1] and '"scene_1_' not in model.asked[1]
+    assert '"scene_2_action":' in model.asked[2] and '"scene_1_' not in model.asked[2]
     assert "snow" not in " ".join(_stills(told)) and all("Reed boats rock" in s for s in _stills(told))
     assert "scenes: partly the language model" in notes and told["shots"][1]["ai"]["written"]["by"] == "ai and code"
 
@@ -88,7 +89,7 @@ def test_the_good_parts_of_a_bad_scene_are_kept():
 @pytest.mark.parametrize("answer", ["", "Sorry, I cannot do that.", "{", "[1, 2]", '{"scene_1_place": ["none"], "present_1": {"a": 1}, "style": 3}', '{"style": "", "music": "x"}'])
 def test_an_answer_that_is_no_use_never_stops_the_film(answer):
     story = _story()
-    told, music, notes = director.direct(story, _Model(answer, answer), 1)
+    told, music, notes = director.direct(story, _Model(*[answer] * 4), 1)
     assert len(_stills(told)) == 3 and music.endswith("BPM.") and "style: built-in words" in notes
     assert told == director.direct(story, None, 1)[0], "the same words as without a model"
 
@@ -247,12 +248,22 @@ def test_the_node_uses_the_text_model_that_comfyui_loaded(state_dir):
     from flight_deck.nodes.director import SantaFlightDirector
 
     story = _story()
-    clip = _Clip(json.dumps(_good(story, 5)))
+    clip = _Clip(json.dumps({**FIRST, **_good(story, 5)}))
     out = SantaFlightDirector().run(story, 5, clip)
     told, music, seconds, notes = out["result"]
     assert told["shots"][1]["ai"]["written"]["by"] == "ai" and music == told["music"] and seconds == 74.0 and out["ui"]["text"] == [notes]
     assert clip.seen["thinking"] is False and clip.seen["system_prompt"] == director.SYSTEM and "Lake" not in clip.seen["prompt"].split("NOTES")[0]
     assert SantaFlightDirector().run(story, 5)["result"][0]["shots"][1]["ai"]["written"]["by"] == "code"
+    SantaFlightDirector().run(story, 5, clip, "all in blue felt")
+    assert "all in blue felt" in clip.seen["prompt"]
+
+
+def test_the_ideas_box_comes_last_so_older_workflows_still_fit():
+    from flight_deck.nodes.director import SantaFlightDirector
+
+    inputs = SantaFlightDirector.INPUT_TYPES()
+    assert list(inputs["required"]) == ["story", "seed"] and list(inputs["optional"]) == ["language_model", "your_ideas"]
+    assert inputs["optional"]["your_ideas"][1]["multiline"] and inputs["optional"]["your_ideas"][1]["default"] == ""
 
 
 def test_a_comfyui_that_cannot_write_text_says_what_to_do():

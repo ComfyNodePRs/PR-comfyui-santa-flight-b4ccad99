@@ -18,7 +18,7 @@ import io
 from datetime import datetime
 from functools import partial
 
-from . import camera_health, day, films, geo, imagine, net, paths, place_scene, synthetic_still
+from . import camera_health, day, films, geo, imagine, net, paths, place_scene, sights, synthetic_still
 from .contracts import (CAMERA_LABEL, LIVE, MOVE_DRAW, MOVE_FILM, MOVE_MODEL, MOVE_ZOOM, SATELLITE_LABEL, SRC_CAMERA,
                         SRC_SATELLITE, SRC_SYNTHETIC, SYNTHETIC_LABEL, SYNTHETIC_LABELS, Bundle, Shot)
 from .maptiles import MapUnavailable
@@ -28,7 +28,9 @@ from .providers.cameras import (CAMERA_PROVIDERS, GIBS_CREDIT, GIBS_HOSTS, GIBS_
 from .providers.feeds import rain_falls
 from .sun import _zone
 
-ROLE_ORDER = ("street", "wide", "detail", "street", "detail", "street")
+#: The first two shots are the day and the satellite film, and these two take turns after them. "wide" is there
+#: only once: every shot after it is a drawing, which an AI clip can take the place of.
+FIRST_ROLES, LATER_ROLES = ("street", "wide"), ("detail", "street")
 DEFAULT_FRAMES = 97
 MAX_CAMERA_ATTEMPTS = 10
 STILL_W, STILL_H = 1664, 960
@@ -181,7 +183,7 @@ def _figure(santa: dict) -> dict:
 
 
 def choose_scenes(bundle: Bundle, ai_clips: int = 0, use_cameras: bool = True, use_satellite: bool = True,
-                  seed: int = 0, use_map: bool = True) -> tuple[list[Shot], list[str], list[str]]:
+                  seed: int = 0, use_map: bool = True, look_up_sights: bool = True) -> tuple[list[Shot], list[str], list[str]]:
     """Return (shots, credits owed, notes on what was tried): a camera or the drawn day, a satellite
     film, and ``ai_clips`` more, which carry a brief (:mod:`flight_deck.imagine`) for the director.
     Those also have a drawing, for when the models cannot make the clip."""
@@ -190,7 +192,7 @@ def choose_scenes(bundle: Bundle, ai_clips: int = 0, use_cameras: bool = True, u
     marine = (bundle["lanes"].get("marine") or {}).get("data") or {}
     local = _local_time(loc, base.now())
     tod = _time_of_day(weather, local)
-    roles = [ROLE_ORDER[i % len(ROLE_ORDER)] for i in range(2 + ai_clips)]
+    roles = [*FIRST_ROLES, *(LATER_ROLES[i % 2] for i in range(ai_clips))]
     notes: list[str] = []
     credits: list[str] = []
     now = base.now()
@@ -266,8 +268,13 @@ def choose_scenes(bundle: Bundle, ai_clips: int = 0, use_cameras: bool = True, u
         job = dict(job, santa=_figure(santa)) if santa else job
         _share_the_day(drawn[:len(drawn) - ai_clips], job)
         _share_the_day(drawn[len(drawn) - ai_clips:], job)
-    for shot in drawn[len(drawn) - ai_clips:]:
-        shot["ai"] = imagine.brief(bundle, place, now)
+    if ai_clips:
+        around, owed, trouble = sights.around(loc, place, look_up_sights)
+        credits += [owed] if owed else []
+        notes += [f"sights: {paths.redact(trouble)}"] if trouble else []
+        told = imagine.brief(bundle, place, now, around)
+        for shot in drawn[len(drawn) - ai_clips:]:
+            shot["ai"] = dict(told)
     validate_shots(shots)
     return shots, credits, notes
 

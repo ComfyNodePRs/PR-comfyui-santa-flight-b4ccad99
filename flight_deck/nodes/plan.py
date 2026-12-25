@@ -66,8 +66,8 @@ class SantaFlightPlan:
                                  "Ignore the typed place: pick a random point on Earth and go to the closest town"}),
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffff, "control_after_generate": True,
                                  "tooltip": "Which random place, and small details of the drawings"}),
-                "ai_clips": ("INT", {"default": 3, "min": 0, "max": 3, "tooltip":
-                             "How many clips the AI models make. 0 draws the whole film from data: no model, no graphics card"}),
+                "ai_clips": ("INT", {"default": 3, "min": 0, "max": 6, "tooltip":
+                             "How many clips the AI models make, each at another stop of the flight path. More take longer. 0 draws the whole film from data: no model, no graphics card"}),
                 "seconds": ("INT", {"default": 60, "min": 40, "max": 105, "step": 5, "tooltip": "About how long the film is"}),
                 "era": ([SANTA_NOW, SANTA_OLD], {"default": SANTA_NOW, "tooltip":
                         "around 1900 uses the older customs where they are known"}),
@@ -76,7 +76,7 @@ class SantaFlightPlan:
                 "use_cameras": ("BOOLEAN", {"default": True, "tooltip": "Show a public live camera when there is one close by"}),
                 "use_satellite": ("BOOLEAN", {"default": True, "tooltip": "Show NASA's satellite pictures of the last 24 hours"}),
                 "allow_online_lookup": ("BOOLEAN", {"default": True, "tooltip":
-                                        "Ask Open-Meteo's geocoder when the offline table has no such place"}),
+                                        "Ask Open-Meteo's geocoder when the offline table has no such place, and Wikipedia for the sights of the flight path"}),
             },
             "hidden": {"unique_id": "UNIQUE_ID"},
         }
@@ -111,7 +111,8 @@ class SantaFlightPlan:
         with stage("plan", run_id):
             bundle = _with_santa(dict(gather(loc), run_id=run_id), era)
             shots, credits, notes = choose_scenes(bundle, ai_clips=int(ai_clips), use_cameras=bool(use_cameras),
-                                                  use_satellite=bool(use_satellite), seed=int(seed) % 2**31)
+                                                  use_satellite=bool(use_satellite), seed=int(seed) % 2**31,
+                                                  look_up_sights=bool(allow_online_lookup))
         bundle["credits"] = list(dict.fromkeys([*bundle.get("credits", []), *credits]))
         write_stage(run_id, "plan", {"bundle": bundle, "shots": shots, "notes": notes})
         visitor = bundle["santa"]

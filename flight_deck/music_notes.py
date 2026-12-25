@@ -81,8 +81,9 @@ def plain(piece: dict) -> str:
     return finish(words[0].upper() + words[1:], piece)
 
 
-def problem(words, piece: dict) -> str | None:
-    """Why a sentence of the language model cannot be used, or None."""
+def problem(words, piece: dict, free: bool = False) -> str | None:
+    """Why a sentence of the language model cannot be used, or None. ``free``: somebody wished for
+    something, so it may have other instruments than those of the area."""
     if not isinstance(words, str) or not 6 <= len(words.split()) <= 50:
         return '"music" must be one sentence of 12 to 30 words'
     rest = re.sub("|".join(re.escape(p) for p in piece["played"]), "", words, flags=re.I)       # "sleigh bells" may be one of the instruments
@@ -90,6 +91,8 @@ def problem(words, piece: dict) -> str | None:
         return f'"music" must not say "{found.group(0)}"'
     if found := re.search(r"\bvocals?\b|\bsing(?:s|ing|ers?)?\b|\blyrics\b|\bchoir\b|\bvoices?\b|\bchant\w*", words, re.I):
         return f'"music" is without any voice: leave out "{found.group(0)}"'
+    if free:
+        return None
     named = [p for p in piece["played"] if any(len(w) > 2 and w.lower() in words.lower() for w in p.split() if w.lower() not in ("drum", "drums", "flute", "lute"))]
     if len(named) < 2:
         return f'"music" must name at least two of these instruments: {", ".join(piece["played"])}'

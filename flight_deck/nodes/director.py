@@ -8,7 +8,7 @@ from .plan import CATEGORY
 
 log = logging.getLogger("santa_flight.director")
 
-MAX_TOKENS = 1400
+MAX_TOKENS = 2200
 #: What each family was tuned with: (temperature, top_p, top_k).
 SAMPLING = {"gemma": (1.0, 0.95, 64), "other": (0.7, 0.8, 20)}
 MUSIC_SPARE_S, MUSIC_MOST_S = 14.0, 120.0
@@ -40,8 +40,8 @@ class SantaFlightDirector:
     FUNCTION = "run"
     RETURN_TYPES = (T_STORY, "STRING", "FLOAT", "STRING")
     RETURN_NAMES = ("story", "music_prompt", "music_seconds", "notes")
-    DESCRIPTION = ("A language model on your own computer writes the prompts for the clips, Santa's local clothes, the presents and the "
-                   "music, fresh for every place and every seed. Connect ComfyUI's own Load CLIP node with a Gemma or Qwen text model. "
+    DESCRIPTION = ("A language model on your own computer plans a zigzag flight past real sights and writes the prompts for the clips, "
+                   "Santa's local clothes, the presents and the music, fresh for every place and every seed. Type your own ideas to steer it. Connect ComfyUI's own Load CLIP node with a Gemma or Qwen text model. "
                    "Every answer is checked against the real weather, map and season. With nothing connected, built-in words are used.")
 
     @classmethod
@@ -54,19 +54,22 @@ class SantaFlightDirector:
             },
             "optional": {
                 "language_model": ("CLIP", {"tooltip": "From ComfyUI's Load CLIP node: Gemma 4 12B on 16 GB cards, Qwen3.5 4B on 8 GB cards"}),
+                "your_ideas": ("STRING", {"default": "", "multiline": True, "placeholder": "Your own ideas (or leave empty)", "tooltip":
+                               "In your own words: an art style, sights to pass, clothes, presents, moods, music. The language model follows them. "
+                               "The weather, the hour and the family-friendly rules stay. Empty: the model makes up everything itself"}),
             },
         }
 
-    def run(self, story, seed, language_model=None):
+    def run(self, story, seed, language_model=None, your_ideas=""):
         from ..director import direct
         from ..record import write_stage
         from ..stagelog import stage
 
         run_id = story["bundle"].get("run_id", "")
         with stage("direct", run_id):
-            told, music, notes = direct(story, writer_from(language_model) if language_model is not None else None, int(seed))
+            told, music, notes = direct(story, writer_from(language_model) if language_model is not None else None, int(seed), your_ideas or "")
         if run_id:
-            write_stage(run_id, "director", {"seed": int(seed), "music": music, "notes": notes.splitlines()})
+            write_stage(run_id, "director", {"seed": int(seed), "your_ideas": your_ideas or "", "music": music, "notes": notes.splitlines()})
         for line in notes.splitlines():
             log.info("[Santa Flight] director: %s", line)
         return {"ui": {"text": [notes]}, "result": (told, music, min(MUSIC_MOST_S, float(story["seconds"]) + MUSIC_SPARE_S), notes)}

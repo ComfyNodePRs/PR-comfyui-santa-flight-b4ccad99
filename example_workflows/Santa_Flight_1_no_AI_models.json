@@ -61,7 +61,7 @@
    ],
    "size": [
     380,
-    260
+    380
    ],
    "flags": {},
    "order": 1,
@@ -112,7 +112,8 @@
    },
    "widgets_values": [
     1,
-    "randomize"
+    "randomize",
+    ""
    ],
    "color": "#9b2230",
    "bgcolor": "#5f141d",
@@ -166,7 +167,7 @@
    "type": "SantaFlight_Film",
    "pos": [
     620,
-    840
+    960
    ],
    "size": [
     380,
@@ -268,7 +269,7 @@
     380,
     370,
     880,
-    370
+    490
    ],
    "color": "#2f8f57",
    "font_size": 24,
@@ -279,7 +280,7 @@
    "title": "The film",
    "bounding": [
     580,
-    750,
+    870,
     460,
     530
    ],

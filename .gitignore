@@ -10,3 +10,5 @@ __pycache__/
 Thumbs.db
 .santa_flight_state/
 .claude/
+# What "comfy node publish" leaves behind
+node.zip

@@ -62,18 +62,21 @@ def colour_name(rgb) -> str:
     return min(_COLOURS, key=lambda name: math.dist(_COLOURS[name], rgb))
 
 
-def _dressed(look: dict) -> str:
-    """One traveller in words, from the same description the drawn figure is made of."""
-    if look.get("clothes"):                        # Santa in the dress of the place (see flight_deck.costumes)
+def _dressed(look: dict, clothes: str = "") -> str:
+    """One traveller in words, from the same description the drawn figure is made of. ``clothes``:
+    what somebody wants to see instead of the robe and the hat."""
+    if look.get("clothes") and not clothes:        # Santa in the dress of the place (see flight_deck.costumes)
         return f"Santa Claus, a jolly man with a full white beard, wearing {look['clothes']}, and {look['hat_words']}"
     woman = look.get("hat") == "scarf" or (look.get("hair") and not look.get("beard"))
-    robe = colour_name(look["robe"])
-    hat = _HATS[look.get("hat", "pompom")].format(c=colour_name(look.get("hat_colour", look["robe"])))
     beard = f"a {'long' if look.get('beard_long', 0.3) >= 0.36 else 'short' if look.get('beard_long', 0.3) < 0.2 else 'full'} {colour_name(look['beard'])} beard" if look.get("beard") else ""
     small = "very small " if look.get("tall", 1) < 0.7 else ""
     who = f"{'a ' + small if small else 'an '}old woman with a kind face" if woman else f"a {small}man with {beard}" if beard else f"a {small}man"
-    parts = [f"{who}, in a long {robe} {'dress and shawl' if woman else 'robe'}", hat]
-    if look.get("cape"):
+    if clothes:
+        parts = [f"{who}, wearing {clothes}"]
+    else:
+        parts = [f"{who}, in a long {colour_name(look['robe'])} {'dress and shawl' if woman else 'robe'}",
+                 _HATS[look.get("hat", "pompom")].format(c=colour_name(look.get("hat_colour", look["robe"])))]
+    if look.get("cape") and not clothes:
         parts.append(f"a {colour_name(look['cape'])} cape")
     if look.get("staff"):
         parts.append(_STAFFS[look["staff"]] + " in one hand")
@@ -87,8 +90,8 @@ def _dressed(look: dict) -> str:
     return text
 
 
-def traveller_in_words(plan: dict) -> str:
-    """Who is in the picture, how dressed and how travelling, from the plan."""
+def traveller_in_words(plan: dict, clothes: str = "") -> str:
+    """Who is in the picture, how dressed and how travelling, from the plan, or in other ``clothes``."""
     look, team = plan["look"], plan["team"]
     if team == "bell":
         return "a small golden bell with a red ribbon, ringing by itself in the air, with a few parcels floating behind it, and nobody to be seen"
@@ -96,9 +99,9 @@ def traveller_in_words(plan: dict) -> str:
         return "a camel walking alone, with colourful parcels on its back and no rider"
     if look.get("file"):
         each = [_dressed({**look, **one}) for one in look["file"]]
-        people = f"{len(each)} travellers: " + "; ".join(each) + ";"
+        people = f"{len(each)} travellers, each wearing {clothes}" if clothes else f"{len(each)} travellers: " + "; ".join(each) + ";"
     else:
-        people = _dressed(look)
+        people = _dressed(look, clothes)
     return f"{people.rstrip(';')}; {RIDES[team]}" if look.get("file") else f"{people}, {RIDES[team]}"
 
 
@@ -143,8 +146,9 @@ def _of_the_map(place) -> list[str]:
     return facts
 
 
-def brief(bundle: dict, place, now: float) -> dict:
-    """Everything the prompts of one shot are made of. Plain data, so it travels with the shot."""
+def brief(bundle: dict, place, now: float, flight: list[dict] | None = None) -> dict:
+    """Everything the prompts of one shot are made of. Plain data, so it travels with the shot.
+    ``flight``: the sights around, to plan the flight past (:mod:`flight_deck.sights`)."""
     loc, plan = bundle["location"], bundle.get("santa")
     weather = (plan or {}).get("weather") or ((bundle.get("lanes") or {}).get("weather") or {}).get("data") or {}
     at = plan["at"] if plan else now
@@ -173,6 +177,7 @@ def brief(bundle: dict, place, now: float) -> dict:
         "map": ["water to the horizon and no land"] if here == geo.WATER else ["open land with no town and no houses"] if here == geo.LAND and place is None
         else _of_the_map(place),
         "sights": [name for name, *_at in place.landmarks[:3]] if place is not None and not old else [], "old": old,
+        "flight": [] if old else list(flight or []),               # what stands there now may not have stood there in 1900
     }
     if plan:
         way = "gliding through the air by itself" if plan["team"] == "bell" else "flying low over the waves" if here == geo.WATER \

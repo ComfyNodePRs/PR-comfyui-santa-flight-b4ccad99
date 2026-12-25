@@ -105,7 +105,7 @@
    ],
    "size": [
     380,
-    300
+    420
    ],
    "flags": {},
    "order": 2,
@@ -160,7 +160,8 @@
    },
    "widgets_values": [
     1,
-    "randomize"
+    "randomize",
+    ""
    ],
    "color": "#9b2230",
    "bgcolor": "#5f141d",
@@ -214,7 +215,7 @@
    "type": "CheckpointLoaderSimple",
    "pos": [
     -260,
-    920
+    1040
    ],
    "size": [
     320,
@@ -270,7 +271,7 @@
    "type": "CLIPLoader",
    "pos": [
     -260,
-    1080
+    1200
    ],
    "size": [
     320,
@@ -315,7 +316,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     100,
-    920
+    1040
    ],
    "size": [
     320,
@@ -363,7 +364,7 @@
    "type": "CLIPTextEncode",
    "pos": [
     100,
-    1130
+    1250
    ],
    "size": [
     320,
@@ -404,7 +405,7 @@
    "type": "ConditioningStableAudio",
    "pos": [
     460,
-    920
+    1040
    ],
    "size": [
     300,
@@ -458,7 +459,7 @@
    "type": "EmptyLatentAudio",
    "pos": [
     460,
-    1100
+    1220
    ],
    "size": [
     300,
@@ -502,7 +503,7 @@
    "type": "KSampler",
    "pos": [
     800,
-    920
+    1040
    ],
    "size": [
     320,
@@ -563,7 +564,7 @@
    "type": "VAEDecodeAudio",
    "pos": [
     1160,
-    920
+    1040
    ],
    "size": [
     260,
@@ -606,7 +607,7 @@
    "type": "SantaFlight_Film",
    "pos": [
     620,
-    1420
+    1540
    ],
    "size": [
     380,
@@ -820,7 +821,7 @@
     140,
     370,
     1340,
-    410
+    530
    ],
    "color": "#2f8f57",
    "font_size": 24,
@@ -831,7 +832,7 @@
    "title": "Music of the area, new every time",
    "bounding": [
     -300,
-    830,
+    950,
     1760,
     500
    ],
@@ -844,7 +845,7 @@
    "title": "The film",
    "bounding": [
     580,
-    1330,
+    1450,
     460,
     530
    ],

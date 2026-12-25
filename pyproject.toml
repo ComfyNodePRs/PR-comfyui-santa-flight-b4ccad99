@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-santa-flight"
-version = "1.0.0"
-description = "Type any place on Earth, or let it pick one, and press Run: a film of Santa flying over its real streets tonight, in local clothes, dropping traditional presents, with music of the area. A local language model (Gemma or Qwen, through ComfyUI's own text generation) writes the prompts from the real weather, map and customs. Works with no AI models too. Free public data, no account, no API key."
+version = "1.1.0"
+description = "Type any place on Earth, or let it pick one, and press Run: a film of Santa flying over its real streets tonight, in local clothes, dropping traditional presents, with music of the area. A local language model (Gemma or Qwen, through ComfyUI's own text generation) plans a flight past real sights and writes the prompts from the real weather, map and customs, with your own ideas if you type any. Works with no AI models too. Free public data, no account, no API key."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
